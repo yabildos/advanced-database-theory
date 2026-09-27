@@ -1,0 +1,4 @@
+ document_id | json_type | imported_records
+-------------+-----------+------------------
+           1 | array     |             1000
+(1 row)

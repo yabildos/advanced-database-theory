@@ -1,0 +1,17 @@
+.direnv/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+result
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.postgres-data/
+.s.PGSQL.*
+postgres.log
+logs/*.log

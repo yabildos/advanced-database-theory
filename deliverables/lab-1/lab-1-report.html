@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lab Work 1 — PostgreSQL with CSV</title>
+  <style>
+    @page { size: A4; margin: 20mm; }
+    body { font-family: "Liberation Sans", Arial, sans-serif; color: #202124; line-height: 1.45; font-size: 11pt; }
+    h1 { text-align: center; font-size: 22pt; margin: 70mm 0 8mm; }
+    .subtitle { text-align: center; font-size: 14pt; }
+    .student { text-align: center; margin-top: 30mm; }
+    .page-break { page-break-before: always; }
+    h2 { color: #17365d; border-bottom: 1px solid #9fbad0; padding-bottom: 4px; margin-top: 8mm; }
+    h3 { color: #244f73; margin-top: 7mm; }
+    code, pre { font-family: "Liberation Mono", monospace; }
+    pre { background: #f4f6f8; border: 1px solid #d8dee4; padding: 10px; white-space: pre-wrap; font-size: 9pt; }
+    table { border-collapse: collapse; width: 100%; margin: 5mm 0; }
+    th, td { border: 1px solid #9099a1; padding: 6px; text-align: left; }
+    th { background: #e8eef4; }
+    img { display: block; max-width: 100%; max-height: 225mm; margin: 5mm auto; }
+    .caption { text-align: center; font-style: italic; color: #555; margin-bottom: 7mm; }
+    a { color: #1a5fb4; }
+  </style>
+</head>
+<body>
+  <h1>Lab Work 1</h1>
+  <div class="subtitle">PostgreSQL with CSV Format</div>
+  <div class="student">Student: ______________________________</div>
+
+  <div class="page-break"></div>
+  <h2>1. Objective</h2>
+  <p>To acquire practical skills in importing and exporting CSV data in PostgreSQL using the <code>COPY</code> command and verifying the results with SQL and spreadsheet software.</p>
+
+  <h2>2. Dataset</h2>
+  <p>The Network Intrusion Detection dataset was selected because it is related to network security and DevSecOps. It contains 1,000 network traffic records in CSV format.</p>
+  <p>Source: <a href="https://www.kaggle.com/datasets/sahideseker/network-intrusion-detection">Kaggle — Network Intrusion Detection</a></p>
+  <table>
+    <tr><th>Column</th><th>PostgreSQL type</th><th>Description</th></tr>
+    <tr><td>src_ip</td><td>INET</td><td>Source IP address</td></tr>
+    <tr><td>dst_ip</td><td>INET</td><td>Destination IP address</td></tr>
+    <tr><td>protocol</td><td>VARCHAR</td><td>Network protocol</td></tr>
+    <tr><td>duration</td><td>NUMERIC</td><td>Connection duration</td></tr>
+    <tr><td>attack</td><td>VARCHAR</td><td>Traffic or attack category</td></tr>
+  </table>
+
+  <h2>3. Table Creation</h2>
+  <pre>CREATE TABLE network_intrusions (
+    src_ip INET,
+    dst_ip INET,
+    protocol VARCHAR,
+    duration NUMERIC,
+    attack VARCHAR
+);</pre>
+  <p>The table structure was verified using the <code>\d network_intrusions</code> command in <code>psql</code>.</p>
+  <img src="assets/database-setup.png" alt="Creation and structure of the network_intrusions table">
+  <div class="caption">Figure 1 — Creating and inspecting the PostgreSQL table</div>
+
+  <div class="page-break"></div>
+  <h2>4. CSV Import</h2>
+  <pre>COPY network_intrusions
+FROM '/home/admin/projects/advanced-database-theory/data/input/network_intrusion_detection.csv'
+WITH (FORMAT CSV, HEADER);</pre>
+  <p>PostgreSQL returned <code>COPY 1000</code>, confirming that 1,000 records were imported.</p>
+
+  <h2>5. Import Verification</h2>
+  <pre>SELECT COUNT(*) FROM network_intrusions;
+
+SELECT * FROM network_intrusions LIMIT 15;</pre>
+  <p>The count query returned 1,000 rows. The second query displayed a sample containing valid IP addresses, protocols, durations, and attack categories.</p>
+
+  <img src="assets/import-export-verification.png" alt="CSV import, SQL verification, and export results">
+  <div class="caption">Figure 2 — Import, SQL verification, and export results</div>
+
+  <div class="page-break"></div>
+  <h2>6. CSV Export</h2>
+  <pre>COPY network_intrusions
+TO '/home/admin/projects/advanced-database-theory/data/output/network_intrusion_detection.csv'
+WITH (FORMAT CSV, HEADER);</pre>
+  <p>PostgreSQL returned <code>COPY 1000</code>. Both the original and exported files contained 1,001 lines: one header and 1,000 data records.</p>
+
+  <h2>7. Spreadsheet Verification</h2>
+  <p>The exported file was opened in LibreOffice Calc. The header and all five columns were recognized correctly, and the exported records were readable.</p>
+  <img src="assets/libreoffice-verification.png" alt="Exported CSV opened in LibreOffice Calc">
+  <div class="caption">Figure 3 — Exported CSV verified in LibreOffice Calc</div>
+
+  <h2>8. Conclusion</h2>
+  <p>During this laboratory work, a network intrusion CSV dataset was imported into PostgreSQL with <code>COPY FROM</code>. The imported records were verified with <code>SELECT</code>, exported to a new CSV file with <code>COPY TO</code>, and checked in LibreOffice Calc.</p>
+</body>
+</html>

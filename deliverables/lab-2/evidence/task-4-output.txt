@@ -1,4 +1,0 @@
- json_type | exported_records
------------+------------------
- array     |             1000
-(1 row)

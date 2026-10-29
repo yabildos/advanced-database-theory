@@ -1,0 +1,3 @@
+customer_id,name,surname,subscription_id,service,tariff,monthly_cost_kzt,started_at,status
+1,Gani,Karimov,1,Home Internet (Kazakhtelecom),Internet 200 (Kazakhtelecom),7999.00,2026-08-01 10:00:00+05,active
+2,Abdirahman,Kylyshbai,2,Mobile Communication (ALTEL),Erkin+ (ALTEL),5490.00,2026-08-15 12:30:00+05,active

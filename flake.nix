@@ -21,7 +21,6 @@
           just
           (python3.withPackages (pythonPackages: with pythonPackages; [ pandas ]))
           ruff
-          pyright
         ];
       };
     };

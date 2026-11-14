@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\title{Lab work 9 -- System Catalogs and Information Functions}
+\author{}
+\begin{document}\maketitle
+Database: PostgreSQL database prepared by Labs 5--8. Selected group role: \texttt{managers}. Selected table: \texttt{public.students}.
+
+The complete SQL code is supplied in \texttt{lab-09.sql}. The complete captured result output (screenshot-equivalent console capture) is supplied in \texttt{lab-09-execution.txt}.
+
+\section*{Task 1}
+\texttt{managers} is a non-login group role. It is not a superuser, cannot create roles or databases, does not replicate, and does not bypass RLS. It inherits privileges, has unlimited connection count, no password and no expiration. OID: 16433.
+\section*{Task 2}
+\texttt{pg\_auth\_members} shows member \texttt{manager\_user\_1}; membership was granted by \texttt{nixos}; admin option is false.
+\section*{Task 3}
+The group has DELETE, INSERT and UPDATE on \texttt{public.students}, all granted by \texttt{nixos}; none is grantable onward.
+\section*{Task 4}
+\texttt{students} is a permanent ordinary table (relkind \texttt{r}, relpersistence \texttt{p}) in \texttt{public}, owned by \texttt{nixos}. \texttt{relnatts=5}, \texttt{relhasindex=true}, and \texttt{relhasrules=false}. The ACL contains owner privileges and \texttt{managers=awd}.
+\section*{Task 5}
+The table OID is 16401. \texttt{pg\_attribute} lists five attributes. Only \texttt{stud\_id} has \texttt{attnotnull=true}; the other four columns are nullable.
+\section*{Task 6}
+There are two validated constraints: primary key \texttt{students\_pkey} on \texttt{stud\_id}, and foreign key \texttt{students\_major\_id\_fkey} referencing \texttt{majors(major\_id)}.
+\section*{Task 7}
+One index exists: unique B-tree \texttt{students\_pkey} on \texttt{stud\_id}, OID 16404.
+\section*{Task 8}
+\texttt{has\_table\_privilege} returns SELECT=false, INSERT=true, UPDATE=true for \texttt{managers} on \texttt{public.students}. This agrees with \texttt{role\_table\_grants}; DELETE is also granted but was not part of the requested check.
+\end{document}

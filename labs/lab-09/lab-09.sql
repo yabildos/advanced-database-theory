@@ -15,8 +15,7 @@ WHERE rolname = 'managers';
 -- Task 2. Member role and grantor for the selected group role.
 SELECT group_role.rolname AS group_role,
        member_role.rolname AS member_role,
-       grantor_role.rolname AS granted_by,
-       m.admin_option
+       grantor_role.rolname AS granted_by
 FROM pg_auth_members AS m
 JOIN pg_roles AS group_role ON group_role.oid = m.roleid
 JOIN pg_roles AS member_role ON member_role.oid = m.member
@@ -48,8 +47,7 @@ WITH target_table AS (
   WHERE n.nspname = 'public' AND c.relname = 'students'
 )
 SELECT a.attnum, a.attname, format_type(a.atttypid, a.atttypmod) AS data_type,
-       a.attnotnull, a.attidentity, a.attgenerated, a.atthasdef,
-       a.attisdropped
+       a.attnotnull
 FROM pg_attribute AS a
 JOIN target_table AS t ON t.oid = a.attrelid
 WHERE a.attnum > 0
@@ -57,8 +55,7 @@ ORDER BY a.attnum;
 
 -- Task 6. All constraints of the selected table.
 SELECT con.oid, con.conname, con.contype,
-       pg_get_constraintdef(con.oid, true) AS constraint_definition,
-       con.convalidated
+       pg_get_constraintdef(con.oid, true) AS constraint_definition
 FROM pg_constraint AS con
 JOIN pg_class AS c ON c.oid = con.conrelid
 JOIN pg_namespace AS n ON n.oid = c.relnamespace
@@ -66,8 +63,7 @@ WHERE n.nspname = 'public' AND c.relname = 'students'
 ORDER BY con.oid;
 
 -- Task 7. Indexes from pg_indexes and pg_class.
-SELECT i.indexname, i.indexdef, ic.oid AS index_oid,
-       ic.relkind, ic.relam, ic.relpages, ic.reltuples
+SELECT i.indexname, i.indexdef
 FROM pg_indexes AS i
 JOIN pg_class AS tc ON tc.relname = i.tablename
 JOIN pg_namespace AS tn ON tn.oid = tc.relnamespace AND tn.nspname = i.schemaname

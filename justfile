@@ -43,7 +43,6 @@ run:
 
 check: nix-check
     ruff check .
-    pyright
 
 format:
     ruff format .

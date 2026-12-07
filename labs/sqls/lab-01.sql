@@ -9,14 +9,14 @@ CREATE TABLE network_intrusions (
     duration  NUMERIC,
     attack    VARCHAR
 );
-COPY network_intrusions
-FROM '/home/nixos/projects/advanced-database-theory/labs/data/lab-01/dataset-network_intrusion_detection.csv'
+\copy network_intrusions
+FROM 'labs/data/lab-01/dataset-network_intrusion_detection.csv'
 WITH (FORMAT CSV, HEADER);
 SELECT COUNT(*) FROM network_intrusions;
 
 SELECT *
 FROM network_intrusions
 LIMIT 15;
-COPY network_intrusions
-TO '/home/nixos/projects/advanced-database-theory/labs/data/lab-01/network_intrusion_detection_export.csv'
+\copy network_intrusions
+TO 'labs/data/lab-01/network_intrusion_detection_export.csv'
 WITH (FORMAT CSV, HEADER);

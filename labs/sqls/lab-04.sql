@@ -17,12 +17,12 @@ CREATE TABLE lab4_cloud_resources (
     utilization NUMERIC
 );
 
-COPY lab4_cloud_resources (
+\copy lab4_cloud_resources (
     event_time, cpu_usage, memory_usage, net_io, disk_io,
     cloud_provider, region, vm_type, vcpu, ram_gb,
     price_per_hour, target, latency_ms, throughput, cost, utilization
 )
-FROM '/home/nixos/projects/advanced-database-theory/labs/data/lab-04/dataset-cloud_dataset.csv'
+FROM 'labs/data/lab-04/dataset-cloud_dataset.csv'
 WITH (FORMAT csv, HEADER true);
 
 SELECT COUNT(*) AS imported_rows,

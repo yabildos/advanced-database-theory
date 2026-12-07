@@ -3,8 +3,8 @@ CREATE TABLE lab2_json_import (
     document JSONB NOT NULL
 );
 
-COPY lab2_json_import (document)
-FROM '/home/nixos/projects/advanced-database-theory/labs/data/lab-02/dataset-network_intrusion_detection.json'
+\copy lab2_json_import (document)
+FROM 'labs/data/lab-02/dataset-network_intrusion_detection.json'
 WITH (FORMAT TEXT);
 
 SELECT document_id,
@@ -53,9 +53,9 @@ SELECT jsonb_typeof(document) AS json_type,
        jsonb_array_length(document) AS exported_records
 FROM lab2_json_export;
 
-COPY (
+\copy (
     SELECT document::TEXT
     FROM lab2_json_export
 )
-TO '/home/nixos/projects/advanced-database-theory/labs/data/lab-02/network_intrusion_detection_export.json'
+TO 'labs/data/lab-02/network_intrusion_detection_export.json'
 WITH (FORMAT TEXT);

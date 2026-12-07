@@ -41,8 +41,8 @@ CREATE TABLE incident_event_log (
 );
 
 SET datestyle = 'DMY';
-COPY incident_event_log
-FROM '/home/nixos/projects/advanced-database-theory/labs/data/lab-08/incident_event_log.csv'
+\copy incident_event_log
+FROM 'labs/data/lab-08/incident_event_log.csv'
 WITH (FORMAT csv, HEADER true, NULL '?');
 
 ANALYZE incident_event_log;

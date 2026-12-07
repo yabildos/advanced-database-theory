@@ -4,7 +4,7 @@
 \x on
 
 SELECT rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin,
-       rolreplication, rolbypassrls, rolconnlimit, rolpassword, rolvaliduntil,
+       rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil,
        rolconfig, oid
 FROM pg_roles
 WHERE rolname = 'managers';

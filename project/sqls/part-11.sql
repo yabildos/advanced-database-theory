@@ -1,8 +1,7 @@
 \set ON_ERROR_STOP on
-
-\! /nix/store/pq3hjkbpr14h6ahaw9hwn5ccvbfqwbf6-postgresql-17.11/bin/pg_dump -h /home/nixos/projects/advanced-database-theory -d adt_project --format=custom --compress=6 --no-privileges --file=/home/nixos/projects/advanced-database-theory/project/adt-project.backup
-\! ls -lh /home/nixos/projects/advanced-database-theory/project/adt-project.backup
-\! /nix/store/pq3hjkbpr14h6ahaw9hwn5ccvbfqwbf6-postgresql-17.11/bin/pg_restore --list /home/nixos/projects/advanced-database-theory/project/adt-project.backup | head -15
+\! /nix/store/pq3hjkbpr14h6ahaw9hwn5ccvbfqwbf6-postgresql-17.11/bin/pg_dump -h "$PWD" -d adt_project --format=custom --compress=6 --no-privileges --file=project/adt-project.backup
+\! ls -lh project/adt-project.backup
+\! /nix/store/pq3hjkbpr14h6ahaw9hwn5ccvbfqwbf6-postgresql-17.11/bin/pg_restore --list project/adt-project.backup | head -15
 
 DROP DATABASE IF EXISTS adt_project_restored WITH (FORCE);
 CREATE DATABASE adt_project_restored;
@@ -12,7 +11,7 @@ FROM pg_database
 WHERE datname IN ('adt_project', 'adt_project_restored')
 ORDER BY datname;
 
-\! /nix/store/pq3hjkbpr14h6ahaw9hwn5ccvbfqwbf6-postgresql-17.11/bin/pg_restore -h /home/nixos/projects/advanced-database-theory -d adt_project_restored --no-owner --no-privileges --verbose /home/nixos/projects/advanced-database-theory/project/adt-project.backup
+\! /nix/store/pq3hjkbpr14h6ahaw9hwn5ccvbfqwbf6-postgresql-17.11/bin/pg_restore -h "$PWD" -d adt_project_restored --no-owner --no-privileges --verbose project/adt-project.backup
 
 \connect adt_project
 SELECT 'source' AS database_copy, tablename
